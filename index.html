@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nimisha ❤️ Vishnu</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-top: 50px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 12px 25px;
+            margin: 20px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: none;
+            position: absolute;
+            transition: transform 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            left: 40%;
+            top: 60%;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            left: 55%;
+            top: 60%;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px); opacity: 1; }
+            100% { transform: translateY(800px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Vishnu 💕<br>Will you be my Valentine?</h1>
+    <p>From: Nimisha 💖</p>
+
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Yes button click
+        function sayYes() {
+            const yesBtn = document.getElementById("yesBtn");
+            yesBtn.style.transform = "scale(2)";
+
+            document.body.innerHTML = `
+                <h1>Yayyyy Vishnu ❤️</h1>
+                <h2>I'll be your valentine for ever 💕</h2>
+                <p>– Love, Nimisha 💖</p>
+            `;
+
+            createHearts();
+        }
+
+        // No button runs away
+        function moveButton() {
+            var button = document.getElementById("noBtn");
+
+            var x = Math.random() * (window.innerWidth - button.offsetWidth);
+            var y = Math.random() * (window.innerHeight - button.offsetHeight);
+
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+        }
+
+        // Create falling hearts
+        function createHearts() {
+            for(let i = 0; i < 50; i++) {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+                heart.innerHTML = "❤️";
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+
+</body>
+</html>
