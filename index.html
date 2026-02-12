@@ -61,19 +61,20 @@
     <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
     <button id="noBtn" onmouseover="moveButton()">No 😢</button>
 
-    <audio id="bgMusic" autoplay loop>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-    </audio>
-
     <script>
         // Yes button click
         function sayYes() {
             const yesBtn = document.getElementById("yesBtn");
             yesBtn.style.transform = "scale(2)";
 
+            // Play background music on click
+            const bgMusic = new Audio("https://www.bensound.com/bensound-music/bensound-love.mp3");
+            bgMusic.play();
+
             document.body.innerHTML = `
                 <h1>Yayyyy Vishnu ❤️</h1>
                 <h2>I'll be your valentine for ever 💕</h2>
+                
                 <p>– Love, Nimisha 💖</p>
             `;
 
